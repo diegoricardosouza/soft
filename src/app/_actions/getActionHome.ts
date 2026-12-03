@@ -15,3 +15,15 @@ export const getCatalogsCachedData = unstable_cache(async () => {
 
 }, ['home-catalogs'], { revalidate: 60 });
 
+export const getHomeIsosCachedData = unstable_cache(async () => {
+  const data = await homeService.getIsos();
+  return data;
+
+}, ['home-isos'], { revalidate: 60 });
+
+export const getHomeRepsCachedData = unstable_cache(async () => {
+  const data = await homeService.getRepresentantes();
+  return data;
+
+}, ['home-reps'], { revalidate: 60 });
+

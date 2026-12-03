@@ -4,7 +4,17 @@ export interface AboutResponse {
   content: {
     id: string;
     historico: string;
-    politica: string;
+    politicaQualidade: string;
+    politicaAmbiental: string;
+  }[]
+}
+
+export interface SgiResponse {
+  content: {
+    id: string;
+    frase1: string;
+    frase2: string;
+
   }[]
 }
 
@@ -13,3 +23,11 @@ export async function getAbout() {
 
   return data;
 }
+
+export async function getSgi() {
+  const { data } = await httpClient.get<SgiResponse>('/sgi-soft');
+
+  return data;
+}
+
+

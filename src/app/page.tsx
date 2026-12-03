@@ -4,9 +4,11 @@ import Link from "next/link";
 import imgCircuito from "../../public/circuito.png";
 import imgDrive from "../../public/img-drive.png";
 import imgEstrutura from "../../public/img-estrutura.png";
-import imgIso from "../../public/iso.png";
-import imgSelo from "../../public/selo.png";
-import { getHomeSectorsCachedData } from "./_actions/getActionHome";
+
+import {
+  getHomeIsosCachedData,
+  getHomeSectorsCachedData,
+} from "./_actions/getActionHome";
 import { Container } from "./_components/Container";
 import { Button } from "./_components/Home/Button";
 import { ItemCategoryMobile } from "./_components/Home/ItemCategoryMobile";
@@ -14,17 +16,13 @@ import { Icon } from "./_components/Icon";
 import { Search } from "./_components/Search";
 import { Title } from "./_components/Title";
 
-
 export default async function Home() {
   const homeSectorsData = getHomeSectorsCachedData();
+  const homeIsosData = getHomeIsosCachedData();
 
-  const [
-    sectors
-  ] = await Promise.all([
-    homeSectorsData
-  ]);
+  const [sectors, isos] = await Promise.all([homeSectorsData, homeIsosData]);
 
-  revalidatePath('/');
+  revalidatePath("/");
 
   return (
     <main>
@@ -34,10 +32,22 @@ export default async function Home() {
 
       <div className="bg-bgCategory w-full min-h-[356px] bg-center mt-7 hidden lg:block">
         <Container type="div" className="flex">
-          <Link href="/automotivo" className="w-[292px] block min-h-[356px] ml-[-93px] skew-x-[332deg]"></Link>
-          <Link href="/montagem" className="w-[292px] block min-h-[356px] ml-[18px] skew-x-[332deg]"></Link>
-          <Link href="/leds" className="w-[292px] block min-h-[356px] ml-[18px] skew-x-[332deg]"></Link>
-          <Link href="/conectividade" className="w-[292px] block min-h-[356px] ml-[18px] skew-x-[332deg]"></Link>
+          <Link
+            href="/automotivo"
+            className="w-[292px] block min-h-[356px] ml-[-93px] skew-x-[332deg]"
+          ></Link>
+          <Link
+            href="/montagem"
+            className="w-[292px] block min-h-[356px] ml-[18px] skew-x-[332deg]"
+          ></Link>
+          <Link
+            href="/leds"
+            className="w-[292px] block min-h-[356px] ml-[18px] skew-x-[332deg]"
+          ></Link>
+          <Link
+            href="/conectividade"
+            className="w-[292px] block min-h-[356px] ml-[18px] skew-x-[332deg]"
+          ></Link>
         </Container>
       </div>
 
@@ -87,12 +97,12 @@ export default async function Home() {
 
         <div className="grid lg:grid-cols-3 justify-between gap-9">
           {sectors.content.map((sector) => {
-            const urlApi = sector.img_url.replace('http://', '');
-            const url = `http://${urlApi}`
+            const urlApi = sector.img_url.replace("http://", "");
+            const url = `http://${urlApi}`;
 
             return (
               <div className="relative" key={sector.id}>
-                <Icon label={sector.descricao} >
+                <Icon label={sector.descricao}>
                   <Image
                     src={url}
                     alt={sector.descricao}
@@ -101,7 +111,7 @@ export default async function Home() {
                   />
                 </Icon>
               </div>
-            )
+            );
           })}
         </div>
       </Container>
@@ -111,8 +121,13 @@ export default async function Home() {
           <Container type="article" className="!pr-0 lg:!pr-[83px]">
             <div className="bg-gray lg:rounded-tr-[120px] py-[58px] flex lg:max-h-[415px] mb-[60px] lg:mb-0">
               <div className="lg:flex-[0_0_690px]">
-                <Title type="h2" className="text-white" classNameLine="bg-white">
-                  PROJETOS ELETRÔNICOS PERSONALIZADOS E MONTAGEM EM UNIDADE FABRIL PRÓPRIA.
+                <Title
+                  type="h2"
+                  className="text-white"
+                  classNameLine="bg-white"
+                >
+                  PROJETOS ELETRÔNICOS PERSONALIZADOS E MONTAGEM EM UNIDADE
+                  FABRIL PRÓPRIA.
                 </Title>
 
                 <Button link="/montagem#estrutura" className="mt-[65px]">
@@ -121,7 +136,11 @@ export default async function Home() {
               </div>
 
               <div className="hidden lg:block">
-                <Image src={imgEstrutura} alt="Conheça Nossa Estrutura" className="relative right-[-47px] bottom-[-130px] max-content" />
+                <Image
+                  src={imgEstrutura}
+                  alt="Conheça Nossa Estrutura"
+                  className="relative right-[-47px] bottom-[-130px] max-content"
+                />
               </div>
             </div>
           </Container>
@@ -132,9 +151,44 @@ export default async function Home() {
             RESPONSABILIDADE TÉCNICA E ALTA QUALIDADE A CADA PROJETO.
           </Title>
 
-          <div className="flex gap-[30px] lg:gap-[140px] items-center lg:items-end flex-col lg:flex-row mt-8 lg:mt-0 pb-[60px]">
-            <Image src={imgIso} alt="ISO 9001:2015" className="w-full max-w-[595px]" />
-            <Image src={imgSelo} alt="Certified Company" className="max-w-[130px] lg:max-w-max" />
+          {/* Forçando a cor via STYLE inline para vencer qualquer CSS global */}
+          <p
+            style={{ color: "#374151", fontWeight: "500" }}
+            className="text-xl lg:text-2xl mt-10 mb-8 text-left"
+          >
+            Nossa excelência é comprovada por certificações internacionais:
+          </p>
+
+          <div className="flex flex-wrap gap-x-16 gap-y-12 pb-[100px]">
+            {isos.content
+              .filter((iso) => iso.active === true)
+              .map((iso) => {
+                const urlApi = (iso.imgUrl || "")
+                  .replace("http://", "")
+                  .replace("https://", "");
+                const urlFinal = `https://${urlApi}`;
+
+                return (
+                  <div key={iso.id} className="flex items-center gap-8">
+                    {/* Layout robusto e grande */}
+                    <div className="h-[80px] min-w-[250px] bg-orange shadow-[2px_6px_12px_#0000006E] border-[5px] border-white rounded-tl-[15px] rounded-br-[15px] inline-flex items-center justify-center px-10">
+                      <span className="text-white text-2xl lg:text-[34px] font-bold uppercase whitespace-nowrap">
+                        {iso.name}
+                      </span>
+                    </div>
+
+                    {/* Selo proporcional ao tamanho novo */}
+                    <div className="relative w-[110px] h-[110px] lg:w-[130px] lg:h-[130px] flex-shrink-0">
+                      <Image
+                        src={urlFinal}
+                        alt={`Selo ${iso.name}`}
+                        fill
+                        className="object-contain"
+                      />
+                    </div>
+                  </div>
+                );
+              })}
           </div>
         </Container>
       </div>
@@ -143,14 +197,13 @@ export default async function Home() {
         type="article"
         className="bg-orange rounded-tl-[30px] rounded-br-[30px] pt-[59px] pb-[49px] lg:!pl-[90px] mt-[50px] lg:mt-[147px] mb-[50px] lg:mb-[180px] relative"
       >
-        <p
-          className="bg-white shadow-[1px_4px_8px_#0000006E] text-[23px] lg:text-[29px] font-semibold leading-7 lg:leading-[40px] px-5 py-3 rounded-tl-[15px] rounded-br-[15px] inline-block text-orange mb-10 text-center lg:text-left"
-        >
+        <p className="bg-white shadow-[1px_4px_8px_#0000006E] text-[23px] lg:text-[29px] font-semibold leading-7 lg:leading-[40px] px-5 py-3 rounded-tl-[15px] rounded-br-[15px] inline-block text-orange mb-10 text-center lg:text-left">
           CONVERSE COM UM DOS NOSSOS CONSULTORES
         </p>
 
         <Title type="h2" className="text-white" classNameLine="bg-white">
-          TEMOS AS MELHORES SOLUÇÕES<br /> PARA O SEU PROJETO.
+          TEMOS AS MELHORES SOLUÇÕES
+          <br /> PARA O SEU PROJETO.
         </Title>
 
         <Image

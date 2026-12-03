@@ -5,6 +5,7 @@ export interface ProductByIdResponse {
   code: string;
   name: string;
   caracteristica: string;
+  aplicacoes: string;
   imgUrl1?: string | null;
   imgUrl2?: string | null;
   imgUrl3?: string | null;

@@ -25,9 +25,9 @@ export function ProductDetails({ productId }: ProductDetailsProps) {
         setProduct(response);
       }
       setIsLoading(false);
-    }
+    };
     fetch();
-  }, [productId])
+  }, [productId]);
 
   return (
     <div className="mt-[95px] min-h-[500px] relative">
@@ -38,7 +38,8 @@ export function ProductDetails({ productId }: ProductDetailsProps) {
       ) : (
         <>
           <Title type="h2" className="mb-[70px]">
-            {product?.name}<br />
+            {product?.name}
+            <br />
             <span className="block font-normal text-[14px] leading-[17px] tracking-[1.4px]">
               {product?.code}
             </span>
@@ -47,18 +48,20 @@ export function ProductDetails({ productId }: ProductDetailsProps) {
           <article className="border-[3px] border-lighterGray2 rounded-b-[51px] px-4 pb-11">
             <div className="grid lg:grid-cols-[1fr_500px] gap-[11px] mt-[-30px]">
               <div className="max-w-[300px] lg:max-w-[580px]">
-                <SliderCardProduct images={[
-                  product?.imgUrl1 ?? '',
-                  product?.imgUrl2 ?? '',
-                  product?.imgUrl3 ?? '',
-                  product?.imgUrl4 ?? '',
-                  product?.imgUrl5 ?? '',
-                  product?.imgUrl6 ?? '',
-                  product?.imgUrl7 ?? '',
-                  product?.imgUrl8 ?? '',
-                  product?.imgUrl9 ?? '',
-                  product?.imgUrl10 ?? ''
-                ].filter(Boolean)} />
+                <SliderCardProduct
+                  images={[
+                    product?.imgUrl1 ?? "",
+                    product?.imgUrl2 ?? "",
+                    product?.imgUrl3 ?? "",
+                    product?.imgUrl4 ?? "",
+                    product?.imgUrl5 ?? "",
+                    product?.imgUrl6 ?? "",
+                    product?.imgUrl7 ?? "",
+                    product?.imgUrl8 ?? "",
+                    product?.imgUrl9 ?? "",
+                    product?.imgUrl10 ?? "",
+                  ].filter(Boolean)}
+                />
 
                 <div className="flex flex-col lg:flex-row gap-5 items-center mt-[75px] mb-8 lg:mb-0">
                   <div>
@@ -66,8 +69,14 @@ export function ProductDetails({ productId }: ProductDetailsProps) {
                   </div>
 
                   <div className="flex-1">
-                    <h4 className="text-[26px] lg:text-[35px] font-semibold leading-[28px] tracking-[1px] lg:tracking-[3px] text-orange mb-2">GARANTIA DE 2 ANOS</h4>
-                    <p className="text-gray text-[17px] font-medium leading-[24px] tracking-[1.7px]">Recomendamos que a instalação seja feita por profissional especializado e não nos responsabilizamos pelo mau uso do produto.</p>
+                    <h4 className="text-[26px] lg:text-[35px] font-semibold leading-[28px] tracking-[1px] lg:tracking-[3px] text-orange mb-2">
+                      GARANTIA DE 2 ANOS
+                    </h4>
+                    <p className="text-gray text-[17px] font-medium leading-[24px] tracking-[1.7px]">
+                      Recomendamos que a instalação seja feita por profissional
+                      especializado e não nos responsabilizamos pelo mau uso do
+                      produto.
+                    </p>
                   </div>
                 </div>
               </div>
@@ -79,21 +88,30 @@ export function ProductDetails({ productId }: ProductDetailsProps) {
 
                 <p
                   className="text-gray text-[18px] lg:text-[22px] leading-[23px] lg:leading-[26px] tracking-[2.2px]"
-                  dangerouslySetInnerHTML={{ __html: product?.caracteristica.replaceAll('\\n', "<br /><br />")! }}
+                  dangerouslySetInnerHTML={{
+                    __html: product?.caracteristica.replaceAll(
+                      "\\n",
+                      "<br /><br />",
+                    )!,
+                  }}
                 />
 
                 <h4 className="text-center text-gray text-[22px] font-bold leading-[31px] tracking-[2.2px] mb-4 mt-[61px]">
                   APLICAÇÕES:
                 </h4>
 
+                {/* Ajustado para processar as quebras de linha igual à imagem 2 */}
                 <p
                   className="text-gray text-[18px] lg:text-[22px] leading-[23px] lg:leading-[26px] tracking-[2.2px]"
-                >
-                  O módulo BLE 5.2 é ideal para diversas aplicações, incluindo: IoT em geral.<br /><br />
-                  Automação residencial e predial.<br /><br />
-                  Sensores para equipamentos esportivos e de saúde.<br /><br />
-                  Acessórios móveis e muito mais.
-                </p>
+                  dangerouslySetInnerHTML={{
+                    __html: product?.aplicacoes
+                      ? product.aplicacoes
+                          .replace(/\r\n/g, "<br /><br />") // Trata quebras Windows
+                          .replace(/\n/g, "<br /><br />") // Trata quebras Linux/Unix
+                          .replace(/\\n/g, "<br /><br />") // Trata o texto literal "\n"
+                      : "",
+                  }}
+                />
               </div>
             </div>
 
@@ -120,5 +138,5 @@ export function ProductDetails({ productId }: ProductDetailsProps) {
         </>
       )}
     </div>
-  )
+  );
 }

@@ -14,3 +14,7 @@ export const getAboutCachedData = unstable_cache(async () => {
   return data;
 }, ['about'], { revalidate: 60 });
 
+export const getSgiCachedData = unstable_cache(async () => {
+  const data = await aboutService.getSgi();
+  return data;
+}, ['sgi'], { revalidate: 60 });
